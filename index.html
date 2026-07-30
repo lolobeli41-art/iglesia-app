@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a5c">
+<meta name="description" content="Reserva tu visita guiada a la Iglesia Mayor de San Juan Bautista de Chiclana de la Frontera">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<title>Iglesia Mayor San Juan Bautista</title>
+<style>
+:root {
+  --primary: #1a3a5c;
+  --primary-light: #2a5a8c;
+  --gold: #c9a84c;
+  --gold-light: #e8dcc8;
+  --bg: #faf8f5;
+  --text: #2c2c2c;
+  --text-light: #6b6b6b;
+  --white: #ffffff;
+  --error: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --max-width: 1100px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', Times, serif; font-weight: 700; }
+
+/* Language Toggle */
+.lang-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--primary); padding: 8px 20px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+}
+.lang-bar span { color: var(--gold-light); font-size: 13px; }
+.lang-btn {
+  background: transparent; border: 1px solid var(--gold); color: var(--gold);
+  padding: 4px 14px; border-radius: 20px; cursor: pointer; font-size: 13px;
+  font-weight: 600; transition: all 0.2s;
+}
+.lang-btn.active { background: var(--gold); color: var(--primary); }
+.lang-btn:hover { background: var(--gold); color: var(--primary); }
+
+/* Hero */
+.hero {
+  margin-top: 36px;
+  position: relative;
+  height: 100vh;
+  min-height: 500px;
+  max-height: 800px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('church.jpg') center/cover no-repeat;
+  filter: brightness(0.5);
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.hero:hover .hero-bg { transform: scale(1.15); }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26,58,92,0.7) 0%, rgba(26,58,92,0.3) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; color: var(--white);
+  padding: 20px; max-width: 700px;
+}
+.hero-content h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-bottom: 12px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-content p {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  opacity: 0.9; margin-bottom: 24px;
+}
+.hero-btn {
+  display: inline-block;
+  background: var(--gold); color: var(--primary);
+  padding: 14px 40px; border-radius: 50px;
+  text-decoration: none; font-weight: 700; font-size: 1.1rem;
+  transition: all 0.3s; box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+}
+.hero-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(201,168,76,0.6); }
+
+/* Sections */
+section { padding: 80px 20px; }
+.container { max-width: var(--max-width); margin: 0 auto; }
+.section-title {
+  text-align: center; font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--primary); margin-bottom: 12px;
+}
+.section-subtitle {
+  text-align: center; color: var(--text-light);
+  font-size: 1.05rem; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+/* Info cards */
+.info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+}
+.info-card {
+  background: var(--white); border-radius: var(--radius); padding: 32px;
+  box-shadow: var(--shadow); text-align: center;
+  transition: transform 0.3s;
+}
+.info-card:hover { transform: translateY(-4px); }
+.info-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--gold-light); display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px; font-size: 26px;
+}
+.info-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.2rem; }
+.info-card p { color: var(--text-light); font-size: 0.95rem; }
+.info-card .highlight { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+
+/* Booking form */
+.booking-section { background: var(--white); }
+.form-card {
+  max-width: 600px; margin: 0 auto; padding: 40px;
+  background: var(--bg); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; color: var(--primary);
+}
+.form-group input {
+  width: 100%; padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px;
+  font-size: 1rem; transition: border-color 0.2s; background: var(--white);
+}
+.form-group input:focus { outline: none; border-color: var(--gold); }
+.form-group input.error { border-color: var(--error); }
+.form-group .error-text { color: var(--error); font-size: 0.85rem; margin-top: 4px; display: none; }
+.form-group .error-text.show { display: block; }
+.capacity-info {
+  background: var(--gold-light); padding: 12px 16px; border-radius: 8px;
+  font-size: 0.95rem; margin-bottom: 20px; text-align: center;
+}
+.capacity-info strong { color: var(--primary); }
+.submit-btn {
+  width: 100%; padding: 14px; background: var(--gold); color: var(--primary);
+  border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+}
+.submit-btn:hover { background: #b8943a; transform: translateY(-1px); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.submit-btn.loading { position: relative; color: transparent; }
+.submit-btn.loading::after {
+  content: ''; position: absolute; width: 20px; height: 20px;
+  border: 3px solid var(--primary); border-top-color: transparent;
+  border-radius: 50%; animation: spin 0.6s linear infinite;
+  top: 50%; left: 50%; margin: -10px 0 0 -10px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.5); align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--radius); padding: 40px;
+  max-width: 480px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: modalIn 0.3s ease;
+}
+@keyframes modalIn {
+  from { transform: scale(0.9) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+.modal-icon { font-size: 50px; margin-bottom: 16px; }
+.modal h2 { color: var(--primary); margin-bottom: 12px; }
+.modal p { color: var(--text-light); margin-bottom: 20px; line-height: 1.5; }
+.modal-btn {
+  display: inline-block; padding: 12px 32px; background: var(--gold); color: var(--primary);
+  border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-btn:hover { background: #b8943a; }
+
+/* Footer */
+footer {
+  background: var(--primary); color: var(--gold-light); text-align: center;
+  padding: 32px 20px; font-size: 0.9rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  section { padding: 50px 16px; }
+  .form-card { padding: 24px; }
+  .hero { min-height: 400px; max-height: 600px; }
+  .lang-bar span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Language Bar -->
+<div class="lang-bar">
+  <span data-i18n="lang_label">Idioma / Language:</span>
+  <button class="lang-btn active" data-lang="es" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 data-i18n="hero_title">Iglesia Mayor<br>San Juan Bautista</h1>
+    <p data-i18n="hero_sub">Reserva tu visita guiada gratuita</p>
+    <a href="#booking" class="hero-btn" data-i18n="hero_btn">Reservar ahora</a>
+  </div>
+</section>
+
+<!-- Info -->
+<section id="info">
+  <div class="container">
+    <h2 class="section-title" data-i18n="info_title">Información de la Visita</h2>
+    <p class="section-subtitle" data-i18n="info_sub">Descubre la historia y el arte de la Iglesia Mayor de Chiclana</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">📅</div>
+        <h3 data-i18n="card1_title">Día de visita</h3>
+        <p data-i18n="card1_text">Solo los miércoles</p>
+        <p class="highlight" data-i18n="card1_day">Miércoles</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <h3 data-i18n="card2_title">Horario</h3>
+        <p data-i18n="card2_text">De 11:00 a 12:00 horas</p>
+        <p class="highlight">11:00 – 12:00 h</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">👥</div>
+        <h3 data-i18n="card3_title">Aforo máximo</h3>
+        <p data-i18n="card3_text">Máximo 55 personas por visita</p>
+        <p class="highlight">55 personas</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="booking-section" id="booking">
+  <div class="container">
+    <h2 class="section-title" data-i18n="book_title">Reserva tu Visita</h2>
+    <p class="section-subtitle" data-i18n="book_sub">Completa el formulario para reservar tu plaza</p>
+    <div class="form-card">
+      <div class="capacity-info" id="capacityInfo">
+        <span data-i18n="capacity_prefix">Plazas disponibles para el </span>
+        <strong id="selectedDateDisplay">—</strong>: <strong id="availableSpots">55</strong> <span data-i18n="capacity_suffix">de 55</span>
+      </div>
+      <form id="bookingForm" novalidate>
+        <div class="form-group">
+          <label for="date" data-i18n="form_date">Fecha de visita *</label>
+          <input type="date" id="date" required>
+          <div class="error-text" id="dateError" data-i18n="error_date">Selecciona un miércoles válido</div>
+        </div>
+        <div class="form-group">
+          <label for="name" data-i18n="form_name">Nombre completo *</label>
+          <input type="text" id="name" required>
+          <div class="error-text" id="nameError" data-i18n="error_name">Introduce tu nombre</div>
+        </div>
+        <div class="form-group">
+          <label for="email" data-i18n="form_email">Correo electrónico *</label>
+          <input type="email" id="email" required>
+          <div class="error-text" id="emailError" data-i18n="error_email">Introduce un email válido</div>
+        </div>
+        <div class="form-group">
+          <label for="phone" data-i18n="form_phone">Teléfono</label>
+          <input type="tel" id="phone">
+        </div>
+        <div class="form-group">
+          <label for="people" data-i18n="form_people">Número de personas *</label>
+          <input type="number" id="people" min="1" max="55" value="1" required>
+          <div class="error-text" id="peopleError" data-i18n="error_people">Máximo 55 personas</div>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn" data-i18n="form_submit">Reservar cita</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2026 <span data-i18n="footer_title">Iglesia Mayor San Juan Bautista</span> · <span data-i18n="footer_church">Chiclana de la Frontera</span></p>
+  <p style="margin-top:8px;font-size:0.85rem;opacity:0.8;">
+    <span data-i18n="footer_email">Contacto: </span>
+    <a href="mailto:visitaculturalpsjbautista@gmail.com">visitaculturalpsjbautista@gmail.com</a>
+  </p>
+</footer>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-icon">✅</div>
+    <h2 data-i18n="modal_title">¡Reserva confirmada!</h2>
+    <p data-i18n="modal_text">Tu visita ha sido registrada. Recibirás un correo de confirmación en breve.</p>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:20px;" data-i18n="modal_note">
+      Se ha enviado un aviso a la organización.
+    </p>
+    <button class="modal-btn" onclick="closeModal()" data-i18n="modal_btn">Aceptar</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// ==================== EmailJS Configuration ====================
+// Para activar el envío automático de correos:
+// 1. Regístrate gratis en https://www.emailjs.com
+// 2. Conecta un servicio de correo (Gmail, Outlook, etc.)
+// 3. Crea una plantilla con las variables: name, email, phone, date, people
+// 4. Copia aquí tu Public Key, Service ID y Template ID:
+const EMAILJS_CONFIG = {
+  publicKey: 'YOUR_PUBLIC_KEY',
+  serviceID: 'YOUR_SERVICE_ID',
+  templateID: 'YOUR_TEMPLATE_ID'
+};
+// Si no configuras EmailJS, el aviso se enviará por mailto:
+if (EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
+  emailjs.init(EMAILJS_CONFIG.publicKey);
+}
+
+// ==================== i18n ====================
+const i18n = {
+  es: {
+    lang_label: 'Idioma / Language:',
+    hero_title: 'Iglesia Mayor<br>San Juan Bautista',
+    hero_sub: 'Reserva tu visita guiada gratuita',
+    hero_btn: 'Reservar ahora',
+    info_title: 'Información de la Visita',
+    info_sub: 'Descubre la historia y el arte de la Iglesia Mayor de Chiclana',
+    card1_title: 'Día de visita',
+    card1_text: 'Solo los miércoles',
+    card1_day: 'Miércoles',
+    card2_title: 'Horario',
+    card2_text: 'De 11:00 a 12:00 horas',
+    card3_title: 'Aforo máximo',
+    card3_text: 'Máximo 55 personas por visita',
+    book_title: 'Reserva tu Visita',
+    book_sub: 'Completa el formulario para reservar tu plaza',
+    capacity_prefix: 'Plazas disponibles para el ',
+    capacity_suffix: 'de 55',
+    form_date: 'Fecha de visita *',
+    form_name: 'Nombre completo *',
+    form_email: 'Correo electrónico *',
+    form_phone: 'Teléfono',
+    form_people: 'Número de personas *',
+    form_submit: 'Reservar cita',
+    error_date: 'Selecciona un miércoles válido (solo miércoles)',
+    error_name: 'Introduce tu nombre',
+    error_email: 'Introduce un email válido',
+    error_people: 'Máximo 55 personas',
+    modal_title: '¡Reserva confirmada!',
+    modal_text: 'Tu visita ha sido registrada. Recibirás un correo de confirmación en breve.',
+    modal_note: 'Se ha enviado un aviso a la organización.',
+    modal_btn: 'Aceptar',
+    capacity_full: 'Completo',
+    spots_left: 'plazas disponibles',
+    loading_text: 'Reservando...',
+    weekdays: ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+    months: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+    email_subject: 'Nueva reserva de visita - Iglesia Mayor San Juan Bautista',
+    email_body: 'Se ha realizado una nueva reserva:\n\nNombre: {name}\nEmail: {email}\nTeléfono: {phone}\nFecha: {date}\nPersonas: {people}\n\nHora: 11:00 - 12:00',
+    select_date: 'Selecciona una fecha',
+    footer_title: 'Iglesia Mayor San Juan Bautista',
+    footer_church: 'Chiclana de la Frontera',
+    footer_email: 'Contacto: ',
+  },
+  en: {
+    lang_label: 'Idioma / Language:',
+    hero_title: 'Iglesia Mayor<br>San Juan Bautista',
+    hero_sub: 'Book your free guided tour',
+    hero_btn: 'Book now',
+    info_title: 'Visit Information',
+    info_sub: 'Discover the history and art of the Iglesia Mayor de Chiclana',
+    card1_title: 'Visit day',
+    card1_text: 'Only on Wednesdays',
+    card1_day: 'Wednesday',
+    card2_title: 'Schedule',
+    card2_text: 'From 11:00 AM to 12:00 PM',
+    card3_title: 'Max capacity',
+    card3_text: 'Maximum 55 people per visit',
+    book_title: 'Book Your Visit',
+    book_sub: 'Complete the form to reserve your spot',
+    capacity_prefix: 'Available spots for ',
+    capacity_suffix: 'of 55',
+    form_date: 'Visit date *',
+    form_name: 'Full name *',
+    form_email: 'Email *',
+    form_phone: 'Phone',
+    form_people: 'Number of people *',
+    form_submit: 'Book now',
+    error_date: 'Select a valid Wednesday',
+    error_name: 'Enter your name',
+    error_email: 'Enter a valid email',
+    error_people: 'Maximum 55 people',
+    modal_title: 'Booking confirmed!',
+    modal_text: 'Your visit has been registered. You will receive a confirmation email shortly.',
+    modal_note: 'A notification has been sent to the organization.',
+    modal_btn: 'OK',
+    capacity_full: 'Full',
+    spots_left: 'spots available',
+    loading_text: 'Booking...',
+    weekdays: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    email_subject: 'New visit booking - Iglesia Mayor San Juan Bautista',
+    email_body: 'A new booking has been made:\n\nName: {name}\nEmail: {email}\nPhone: {phone}\nDate: {date}\nPeople: {people}\n\nTime: 11:00 AM - 12:00 PM',
+    select_date: 'Select a date',
+    footer_title: 'Iglesia Mayor San Juan Bautista',
+    footer_church: 'Chiclana de la Frontera',
+    footer_email: 'Contact: ',
+  }
+};
+
+let currentLang = localStorage.getItem('iglesia_lang') || 'es';
+let bookings = JSON.parse(localStorage.getItem('iglesia_bookings') || '[]');
+
+function t(key) {
+  return i18n[currentLang]?.[key] || i18n['es'][key] || key;
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('iglesia_lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    el.innerHTML = t(key);
+  });
+  document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+  updateCapacityDisplay();
+}
+
+// ==================== Date Utils ====================
+function getNextWednesday() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  while (d.getDay() !== 3) d.setDate(d.getDate() + 1);
+  return d;
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const wd = t('weekdays')[d.getDay()];
+  const day = d.getDate();
+  const month = t('months')[d.getMonth()];
+  const year = d.getFullYear();
+  return `${wd}, ${day} ${month} ${year}`;
+}
+
+function isWednesday(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.getDay() === 3;
+}
+
+function getBookedCount(dateStr) {
+  return bookings.filter(b => b.date === dateStr).reduce((sum, b) => sum + b.people, 0);
+}
+
+function getAvailableSpots(dateStr) {
+  return 55 - getBookedCount(dateStr);
+}
+
+// ==================== Capacity Display ====================
+const dateInput = document.getElementById('date');
+const availableSpan = document.getElementById('availableSpots');
+const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+const capacityInfo = document.getElementById('capacityInfo');
+
+function updateCapacityDisplay() {
+  const val = dateInput.value;
+  if (!val) {
+    selectedDateDisplay.textContent = t('select_date');
+    availableSpan.textContent = '55';
+    return;
+  }
+  selectedDateDisplay.textContent = formatDate(val);
+  const available = getAvailableSpots(val);
+  availableSpan.textContent = Math.max(0, available);
+}
+
+function setMinDate() {
+  const nextWed = getNextWednesday();
+  const y = nextWed.getFullYear();
+  const m = String(nextWed.getMonth() + 1).padStart(2, '0');
+  const d = String(nextWed.getDate()).padStart(2, '0');
+  dateInput.min = `${y}-${m}-${d}`;
+  dateInput.value = `${y}-${m}-${d}`;
+  updateCapacityDisplay();
+}
+
+// ==================== Form Validation ====================
+function showError(id, show) {
+  document.getElementById(id).classList.toggle('show', show);
+}
+
+function clearAllErrors() {
+  document.querySelectorAll('.error-text').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.form-group input').forEach(e => e.classList.remove('error'));
+}
+
+function validateForm() {
+  clearAllErrors();
+  let valid = true;
+
+  const date = dateInput.value;
+  if (!date || !isWednesday(date)) {
+    showError('dateError', true);
+    document.getElementById('date').classList.add('error');
+    valid = false;
+  } else {
+    const available = getAvailableSpots(date);
+    const people = parseInt(document.getElementById('people').value) || 1;
+    if (available < people) {
+      showError('dateError', true);
+      document.getElementById('date').classList.add('error');
+      valid = false;
+    }
+  }
+
+  const name = document.getElementById('name').value.trim();
+  if (!name) {
+    showError('nameError', true);
+    document.getElementById('name').classList.add('error');
+    valid = false;
+  }
+
+  const email = document.getElementById('email').value.trim();
+  if (!email || !email.includes('@') || !email.includes('.')) {
+    showError('emailError', true);
+    document.getElementById('email').classList.add('error');
+    valid = false;
+  }
+
+  const people = parseInt(document.getElementById('people').value) || 0;
+  if (people < 1 || people > 55) {
+    showError('peopleError', true);
+    document.getElementById('people').classList.add('error');
+    valid = false;
+  }
+
+  return valid;
+}
+
+// ==================== Booking ====================
+function generateId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+function addBooking(data) {
+  const booking = {
+    id: generateId(),
+    date: data.date,
+    name: data.name,
+    email: data.email,
+    phone: data.phone || '',
+    people: data.people,
+    timestamp: new Date().toISOString()
+  };
+  bookings.push(booking);
+  localStorage.setItem('iglesia_bookings', JSON.stringify(bookings));
+  return booking;
+}
+
+function sendEmail(booking) {
+  const params = {
+    to_email: 'visitaculturalpsjbautista@gmail.com',
+    from_name: booking.name,
+    from_email: booking.email,
+    phone: booking.phone,
+    date: formatDate(booking.date),
+    people: booking.people.toString(),
+    message: `Nombre: ${booking.name}\nEmail: ${booking.email}\nTeléfono: ${booking.phone}\nFecha: ${formatDate(booking.date)}\nPersonas: ${booking.people}\nHora: 11:00 - 12:00`
+  };
+
+  if (EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
+    emailjs.send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, params)
+      .then(() => console.log('Email enviado via EmailJS'))
+      .catch(err => {
+        console.error('Error EmailJS:', err);
+        fallbackEmail(booking);
+      });
+  } else {
+    fallbackEmail(booking);
+  }
+}
+
+function fallbackEmail(booking) {
+  const body = t('email_body')
+    .replace('{name}', booking.name)
+    .replace('{email}', booking.email)
+    .replace('{phone}', booking.phone)
+    .replace('{date}', formatDate(booking.date))
+    .replace('{people}', booking.people);
+  const mailto = `mailto:visitaculturalpsjbautista@gmail.com?subject=${encodeURIComponent(t('email_subject'))}&body=${encodeURIComponent(body)}`;
+  window.open(mailto, '_blank');
+}
+
+// ==================== Modal ====================
+function showModal() {
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+document.getElementById('confirmModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ==================== Form Submit ====================
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validateForm()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  const bookingData = {
+    date: dateInput.value,
+    name: document.getElementById('name').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    people: parseInt(document.getElementById('people').value)
+  };
+
+  await new Promise(r => setTimeout(r, 800));
+
+  addBooking(bookingData);
+  sendEmail(bookingData);
+  updateCapacityDisplay();
+
+  btn.classList.remove('loading');
+  btn.disabled = false;
+  this.reset();
+  setMinDate();
+
+  showModal();
+});
+
+// ==================== Input Events ====================
+dateInput.addEventListener('change', function() {
+  if (this.value && !isWednesday(this.value)) {
+    const nextWed = getNextWednesday();
+    const y = nextWed.getFullYear();
+    const m = String(nextWed.getMonth() + 1).padStart(2, '0');
+    const d = String(nextWed.getDate()).padStart(2, '0');
+    this.value = `${y}-${m}-${d}`;
+    showError('dateError', false);
+  }
+  updateCapacityDisplay();
+});
+
+document.getElementById('people').addEventListener('change', function() {
+  let v = parseInt(this.value) || 1;
+  if (v < 1) v = 1;
+  if (v > 55) v = 55;
+  this.value = v;
+  updateCapacityDisplay();
+});
+
+// ==================== Init ====================
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+if (urlLang === 'es' || urlLang === 'en') {
+  currentLang = urlLang;
+  localStorage.setItem('iglesia_lang', urlLang);
+}
+setMinDate();
+setLang(currentLang);
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
