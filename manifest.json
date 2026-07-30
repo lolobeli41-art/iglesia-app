@@ -1,0 +1,24 @@
+{
+  "name": "Visita Iglesia Mayor San Juan Bautista",
+  "short_name": "Visita Iglesia",
+  "description": "Reserva tu visita a la Iglesia Mayor de San Juan Bautista de Chiclana",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1a3a5c",
+  "theme_color": "#c9a84c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
