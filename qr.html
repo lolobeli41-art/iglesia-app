@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR - Visita Iglesia Mayor</title>
+<style>
+:root {
+  --primary: #1a3a5c;
+  --gold: #c9a84c;
+  --gold-light: #e8dcc8;
+  --bg: #faf8f5;
+  --text: #2c2c2c;
+  --text-light: #6b6b6b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--text); padding: 32px 16px;
+}
+.container { max-width: 900px; margin: 0 auto; }
+h1 {
+  text-align: center; font-family: Georgia, serif;
+  color: var(--primary); margin-bottom: 6px; font-size: 1.8rem;
+}
+.desc { text-align: center; color: var(--text-light); margin-bottom: 28px; font-size: 0.95rem; }
+
+.input-group {
+  display: flex; gap: 8px; max-width: 650px; margin: 0 auto 32px; flex-wrap: wrap;
+}
+.input-group input {
+  flex: 1; min-width: 200px; padding: 11px 16px; border: 2px solid #ddd; border-radius: 8px;
+  font-size: 0.95rem;
+}
+.input-group input:focus { outline: none; border-color: var(--gold); }
+.input-group button {
+  padding: 11px 22px; background: var(--gold); color: var(--primary);
+  border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+}
+.input-group button:hover { background: #b8943a; }
+.input-group .btn-secondary {
+  background: var(--primary); color: white;
+}
+.input-group .btn-secondary:hover { background: var(--primary-light); }
+
+.qr-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px; margin-top: 12px;
+}
+.qr-card {
+  background: white; border-radius: 12px; padding: 20px 16px;
+  text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  display: flex; flex-direction: column; align-items: center;
+}
+.qr-card h3 { color: var(--primary); font-size: 1rem; margin-bottom: 2px; }
+.qr-card .sub { color: var(--text-light); font-size: 0.8rem; margin-bottom: 12px; }
+.qr-card .qr-img {
+  width: 220px; height: 220px; background: #eee;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; overflow: hidden; margin-bottom: 10px;
+}
+.qr-card .qr-img img { max-width: 100%; max-height: 100%; }
+.qr-card .qr-img .placeholder { color: var(--text-light); font-size: 0.85rem; padding: 10px; }
+.qr-card .url {
+  font-size: 0.75rem; color: var(--text-light); word-break: break-all;
+  margin-bottom: 10px; max-width: 100%;
+}
+.dl-btn {
+  display: inline-block; padding: 7px 18px;
+  background: var(--primary); color: white; border-radius: 6px;
+  text-decoration: none; font-size: 0.85rem; font-weight: 600;
+  transition: background 0.2s;
+}
+.dl-btn:hover { background: var(--primary-light); }
+
+.instructions {
+  background: var(--gold-light); border-radius: 12px; padding: 24px;
+  margin-top: 36px;
+}
+.instructions h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.1rem; }
+.instructions ol { margin-left: 20px; color: var(--text); }
+.instructions li { margin-bottom: 6px; font-size: 0.95rem; }
+
+.current-urls {
+  background: white; border-radius: 12px; padding: 16px 20px;
+  margin-top: 20px; border: 1px solid #eee;
+}
+.current-urls h3 { color: var(--primary); font-size: 1rem; margin-bottom: 8px; }
+.current-urls code {
+  display: block; font-size: 0.85rem; color: var(--text-light);
+  margin-bottom: 4px; padding: 4px 8px; background: var(--bg); border-radius: 4px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1> Códigos QR — Visita Iglesia Mayor</h1>
+  <p class="desc">Escanea con el móvil para abrir la app. Al pulsar "Compartir → Añadir a pantalla de inicio" la instalas como app.</p>
+
+  <div class="input-group">
+    <input type="url" id="urlInput" placeholder="https://tudominio.github.io/iglesia-app/" value="">
+    <button onclick="generateQR()"> Generar QR</button>
+    <button class="btn-secondary" onclick="downloadAll()"> Descargar todos</button>
+  </div>
+
+  <div class="qr-grid">
+    <div class="qr-card">
+      <h3> Español</h3>
+      <p class="sub">Abre la app en castellano</p>
+      <div class="qr-img" id="esContainer">
+        <img id="qrEs" src="qr_es.png" alt="QR Español">
+      </div>
+      <p class="url" id="urlEs">https://[TU-DOMINIO]/iglesia-app?lang=es</p>
+      <a class="dl-btn" id="dlEs" href="qr_es.png" download="qr_iglesia_es.png"> Descargar</a>
+    </div>
+    <div class="qr-card">
+      <h3> English</h3>
+      <p class="sub">Opens the app in English</p>
+      <div class="qr-img" id="enContainer">
+        <img id="qrEn" src="qr_en.png" alt="QR English">
+      </div>
+      <p class="url" id="urlEn">https://[TU-DOMINIO]/iglesia-app?lang=en</p>
+      <a class="dl-btn" id="dlEn" href="qr_en.png" download="qr_iglesia_en.png"> Download</a>
+    </div>
+    <div class="qr-card">
+      <h3> Auto</h3>
+      <p class="sub">Detección automática de idioma</p>
+      <div class="qr-img" id="autoContainer">
+        <img id="qrAuto" src="qr_app.png" alt="QR Auto">
+      </div>
+      <p class="url" id="urlAuto">https://[TU-DOMINIO]/iglesia-app</p>
+      <a class="dl-btn" id="dlAuto" href="qr_app.png" download="qr_iglesia_auto.png"> Descargar</a>
+    </div>
+  </div>
+
+  <div class="current-urls">
+    <h3> URL actual de los QR</h3>
+    <code id="currentBase">https://[TU-DOMINIO]/iglesia-app</code>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:6px;">
+      Para actualizar, introduce la URL real arriba y pulsa "Generar QR".
+      Los QR se generarán automáticamente con la API de Google Charts.
+      Después pulsa "Descargar todos" para guardarlos.
+    </p>
+  </div>
+
+  <div class="instructions">
+    <h3> Cómo publicar la app gratis (GitHub Pages)</h3>
+    <ol>
+      <li>Crea un repo en <strong>GitHub</strong> y sube todos los archivos de <code>iglesia-app/</code></li>
+      <li>Ve a <strong>Settings → Pages</strong>, selecciona <code>main</code> / <code>root</code> y guarda</li>
+      <li>Espera 1 minuto y tendrás tu URL: <code>https://tucuenta.github.io/nombre-repo/</code></li>
+      <li>Pega esa URL arriba y pulsa <strong>"Generar QR"</strong></li>
+      <li>Pulsa <strong>"Descargar todos"</strong> para guardar los QR actualizados</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+let currentURL = "";
+
+function generateQR() {
+  const input = document.getElementById('urlInput');
+  let url = input.value.trim();
+  if (!url) return alert('Introduce una URL');
+  if (!url.startsWith('http://') && !url.startsWith('https://')) {
+    url = 'https://' + url;
+    input.value = url;
+  }
+  url = url.replace(/\/+$/, '');
+  currentURL = url;
+  const size = 240;
+
+  const esUrl = url + '?lang=es';
+  const enUrl = url + '?lang=en';
+  const autoUrl = url;
+
+  document.getElementById('qrEs').src = 'https://chart.googleapis.com/chart?cht=qr&chs=' + size + 'x' + size + '&chl=' + encodeURIComponent(esUrl) + '&choe=UTF-8';
+  document.getElementById('qrEn').src = 'https://chart.googleapis.com/chart?cht=qr&chs=' + size + 'x' + size + '&chl=' + encodeURIComponent(enUrl) + '&choe=UTF-8';
+  document.getElementById('qrAuto').src = 'https://chart.googleapis.com/chart?cht=qr&chs=' + size + 'x' + size + '&chl=' + encodeURIComponent(autoUrl) + '&choe=UTF-8';
+
+  document.getElementById('urlEs').textContent = esUrl;
+  document.getElementById('urlEn').textContent = enUrl;
+  document.getElementById('urlAuto').textContent = autoUrl;
+  document.getElementById('currentBase').textContent = url;
+}
+
+function downloadAll() {
+  if (!currentURL) {
+    if (!document.getElementById('urlInput').value.trim()) {
+      alert('Primero introduce una URL y pulsa "Generar QR"');
+      return;
+    }
+    generateQR();
+  }
+
+  const links = [
+    { id: 'dlEs', img: 'qrEs', name: 'qr_iglesia_es.png' },
+    { id: 'dlEn', img: 'qrEn', name: 'qr_iglesia_en.png' },
+    { id: 'dlAuto', img: 'qrAuto', name: 'qr_iglesia_auto.png' },
+  ];
+
+  links.forEach((item, i) => {
+    setTimeout(() => {
+      const img = document.getElementById(item.img);
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = item.name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }, i * 500);
+  });
+}
+
+document.getElementById('urlInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateQR();
+});
+</script>
+</body>
+</html>
